@@ -1,0 +1,115 @@
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background-color: var(--bg-accent);
+  border-right: 1px solid var(--border-default);
+  padding: var(--space-xl) 0;
+  z-index: 100;
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+.logo {
+  padding: 0 var(--space-xl);
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+}
+
+.logo-name {
+  font-family: 'Roboto Mono', monospace;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+.logo-bracket {
+  color: var(--accent-secondary);
+  font-weight: 400;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.nav-links li {
+  width: 100%;
+}
+
+.nav-links a {
+  display: block;
+  padding: var(--space-md) var(--space-xl);
+  text-decoration: none;
+  color: var(--accent-secondary);
+  transition: all var(--transition-base);
+  border-left: 3px solid transparent;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-secondary);
+  background-color: var(--bg-accent);
+  border-left-color: var(--accent-secondary);
+}
+
+@media (prefers-color-scheme: light) {
+  .sidebar {
+    background-color: var(--bg-accent);
+    border-right: 1px solid var(--border-default);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .sidebar-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    margin-bottom: 0;
+    padding: 0 var(--space-md);
+  }
+
+  .nav-links {
+    flex-direction: row;
+    padding: 0 var(--space-md);
+  }
+
+  .nav-links a {
+    padding: var(--space-md) var(--space-md);
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .nav-links a:hover {
+    border-left-color: transparent;
+    border-bottom-color: var(--accent-primary);
+  }
+}

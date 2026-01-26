@@ -1,0 +1,89 @@
+.contact-section {
+  background-color: var(--color-blue);
+  color: #000;
+}
+
+.contact-section .section-content {
+  max-width: 600px;
+  text-align: center;
+}
+
+.contact-section h2 {
+  color: #000;
+  margin-bottom: var(--space-3xl);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: #000;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: var(--space-md);
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-family: inherit;
+  background-color: rgba(255, 255, 255, 0.9);
+  transition: border-color var(--transition-base);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-orange);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submit-btn {
+  padding: var(--space-md) var(--space-xl);
+  background-color: var(--color-orange);
+  color: #000;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  align-self: flex-start;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.thank-you-message {
+  padding: var(--space-3xl);
+  text-align: center;
+}
+
+.thank-you-message p {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+}
