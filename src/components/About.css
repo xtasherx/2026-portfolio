@@ -1,5 +1,5 @@
 .section {
-  min-height: 100vh;
+  min-height: 65vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7,14 +7,71 @@
   scroll-margin-top: 0;
 }
 
-.section-content {
-  max-width: 800px;
-  width: 100%;
-  text-align: center;
+
+#about {
+  position: relative;
+  overflow: hidden;
 }
 
-.logo-name {
-  font-family: 'Roboto Mono', monospace;
+
+
+
+#about::before,
+#about::after {
+  content: '';
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+  z-index: 0;
+}
+
+[data-theme="light"] #about::before,
+[data-theme="light"] #about::after {
+  opacity: 0.6;
+}
+
+.about-image::before {
+  content: '';
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background-image: url('../assets/yellow-blob.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(15deg);
+  z-index: 0;
+}
+
+.about-image::after {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background-image: url('../assets/blue-blob.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+  top: 48%;
+  left: 0%;
+  transform: translate(-60%, -40%) rotate(-35deg);
+  z-index: -1;
+}
+
+.section-content {
+  max-width: 1100px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+ .logo-name {
   font-size: var(--text-5xl);
   font-weight: 700;
   display: flex;
@@ -28,7 +85,7 @@
 }
 
 .logo-bracket {
-  color: var(--accent-secondary);
+  color: var(--color-red);
   font-weight: 400;
 }
 
@@ -38,20 +95,32 @@
   margin-bottom: var(--space-3xl);
 }
 
+.section .greeting {
+  font-weight: 600;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-sm);
+}
+
 .about-content {
   margin-top: var(--space-3xl);
   display: grid;
-  grid-template-columns: 1fr 400px;
+  grid-template-columns: 1fr minmax(300px, 400px);
   gap: var(--space-3xl);
   align-items: start;
+  text-align: center;
 }
 
 .about-text {
-  text-align: left;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  left: 18%;
 }
 
 .about-image {
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 .about-image img {
@@ -59,6 +128,8 @@
   height: auto;
   border-radius: var(--radius-lg);
   display: block;
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 768px) {

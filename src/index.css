@@ -1,3 +1,8 @@
+/* Headings use mono font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto Mono', monospace !important;
+  font-weight: 700;
+}
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -22,7 +27,7 @@
   /* Semantic colors - Dark mode */
   --bg-primary: #1a1a1a;
   --bg-secondary: #242424;
-  --bg-accent: rgba(255, 255, 255, 0.05);
+  --bg-accent: rgba(193, 219, 227, 0.5);
   
   --text-primary: rgba(255, 255, 255, 0.87);
   --text-secondary: rgba(255, 255, 255, 0.6);
@@ -82,21 +87,19 @@ body {
   min-height: 100vh;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    /* Semantic colors - Light mode */
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8f9fa;
-    --bg-accent: rgba(0, 0, 0, 0.02);
-    
-    --text-primary: #213547;
-    --text-secondary: rgba(0, 0, 0, 0.7);
-    --text-muted: rgba(0, 0, 0, 0.5);
-    
-    --border-default: rgba(0, 0, 0, 0.1);
-    --border-hover: rgba(0, 0, 0, 0.2);
-    
-    color: var(--text-primary);
-    background-color: var(--bg-secondary);
-  }
+[data-theme="light"] {
+  /* Semantic colors - Light mode */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-accent: rgba(193, 219, 227, 0.5);
+  
+  --text-primary: #213547;
+  --text-secondary: rgba(0, 0, 0, 0.7);
+  --text-muted: rgba(0, 0, 0, 0.5);
+  
+  --border-default: rgba(0, 0, 0, 0.1);
+  --border-hover: rgba(0, 0, 0, 0.2);
+  
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
 }

@@ -24,15 +24,14 @@ function Contact() {
   return (
     <section id="contact" className="section contact-section">
       <div className="section-content">
-        <p>Interested in working together or just want to say hello? Share a few details using the form below and I'll be in touch. </p>
+        <h3 className="contact-intro">Interested in working together or just want to say hello? Share a few details using the form below and I'll be in touch. </h3>
         {submitted ? (
           <div className="thank-you-message">
             <p>Thanks {formData.name}!</p>
           </div>
         ) : (
           <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="name">Name</label>
+            <div className={`form-group floating-label ${formData.name ? 'has-value' : ''}`}> 
               <input
                 type="text"
                 id="name"
@@ -40,10 +39,11 @@ function Contact() {
                 value={formData.name}
                 onChange={handleChange}
                 required
+                autoComplete="off"
               />
+              <label htmlFor="name">Name</label>
             </div>
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
+            <div className={`form-group floating-label ${formData.email ? 'has-value' : ''}`}> 
               <input
                 type="email"
                 id="email"
@@ -51,10 +51,11 @@ function Contact() {
                 value={formData.email}
                 onChange={handleChange}
                 required
+                autoComplete="off"
               />
+              <label htmlFor="email">Email</label>
             </div>
-            <div className="form-group">
-              <label htmlFor="message">Message</label>
+            <div className={`form-group floating-label ${formData.message ? 'has-value' : ''}`}> 
               <textarea
                 id="message"
                 name="message"
@@ -62,7 +63,9 @@ function Contact() {
                 value={formData.message}
                 onChange={handleChange}
                 required
+                autoComplete="off"
               ></textarea>
+              <label htmlFor="message">Message</label>
             </div>
             <button type="submit" className="submit-btn">Send Message</button>
           </form>

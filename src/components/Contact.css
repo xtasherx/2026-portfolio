@@ -1,6 +1,74 @@
+.floating-label {
+  position: relative;
+}
+
+
+.floating-label label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  color: #888;
+  background: transparent;
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  font-size: var(--text-base);
+  padding: 0 4px;
+  z-index: 2;
+
+}
+
+.floating-label input:focus + label,
+.floating-label textarea:focus + label,
+.floating-label.has-value label {
+  top: 16px;
+  left: -60px;
+  font-size: var(--text-base);
+  color: var(--color-red);
+  background: none;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+@media (max-width: 600px) {
+  .floating-label input:focus + label,
+  .floating-label textarea:focus + label,
+  .floating-label.has-value label {
+    left: 8px;
+    top: -22px;
+    font-size: var(--text-base);
+  }
+}
+
+.floating-label input,
+.floating-label textarea {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.9);
+}
+.contact-intro {
+  color: var(--color-red);
+}
 .contact-section {
-  background-color: var(--color-blue);
+  position: relative;
   color: #000;
+  z-index: 0;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/patterns.svg');
+  background-size: cover;
+  background-repeat: repeat;
+  opacity: 0.3;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-section .section-content {
